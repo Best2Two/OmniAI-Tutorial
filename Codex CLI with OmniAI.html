@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex CLI with OmniAI</title>
+<meta name="claude:search" content="A step-by-step tutorial for connecting OpenAI Codex CLI to OmniAI on macOS, Linux and Windows. Readers pick their operating system, follow six steps and copy the commands and config.toml settings.">
+<style>
+/* single reading column; numbered steps; one OS switch */
+:root{--bg:#f5f7fa;--fg:#17202e;--mute:#586579;--line:#d8dfe8;--card:#fff;--acc:#0b6e69;--code:#111a28;--codefg:#e6edf6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141c;--fg:#e4e9f1;--mute:#9aa7ba;--line:#2a3444;--card:#171e29;--acc:#4cc4bb;--code:#080c13;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f141c;--fg:#e4e9f1;--mute:#9aa7ba;--line:#2a3444;--card:#171e29;--acc:#4cc4bb;--code:#080c13;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 64px}h1{font-size:2rem;line-height:1.2;margin:0 0 8px;text-wrap:balance}
+h2{font-size:1.3rem;display:flex;gap:12px;align-items:center;margin:0 0 12px}h3{font-size:1rem;margin:16px 0 4px}a{color:var(--acc)}
+.n{width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--bg);display:grid;place-items:center;font-size:.9rem;flex:none}
+section{border-top:1px solid var(--line);padding:28px 0 8px}code,pre,kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em}
+.code{background:var(--code);color:var(--codefg,#e6edf6);border-radius:8px;margin:12px 0;overflow:hidden}.bar{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;border-bottom:1px solid #2a3444;font-size:.78rem;color:#9aa7ba}
+pre{margin:0;padding:14px;overflow-x:auto}button{font:inherit;cursor:pointer;border-radius:6px}.copy{background:none;border:1px solid #3b475a;color:#e6edf6;padding:2px 10px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:2}.tabs button{background:var(--card);color:var(--fg);border:1px solid var(--line);padding:6px 18px}.tabs button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);padding:12px 16px;border-radius:6px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Connect OpenAI Codex CLI to OmniAI</h1>
+<p>Set up Codex CLI to send requests through OmniAI on macOS, Linux or Windows.</p>
+<h3>Before you start</h3>
+<ul><li>An OmniAI account</li><li>An API key from the OmniAI dashboard</li><li>The model ID you want to use</li><li>Codex CLI (installed in step 1)</li></ul>
+<div class="tabs" id="tabs" role="group" aria-label="Operating system" hidden><button type="button" data-os="mac">macOS</button><button type="button" data-os="linux">Linux</button><button type="button" data-os="win">Windows</button></div>
+<section id="step-1"><h2><span class="n">1</span>Install Codex CLI</h2><div class="os" data-os="mac"><h3>macOS</h3><p>Open Terminal and run the Homebrew command:</p><div class="code"><div class="bar"><span>Terminal</span><button type="button" class="copy">Copy</button></div><pre><code>brew install --cask codex</code></pre></div><p>No Homebrew? Install it from <a href="https://brew.sh">brew.sh</a>, or use npm:</p><div class="code"><div class="bar"><span>Terminal</span><button type="button" class="copy">Copy</button></div><pre><code>npm install -g @openai/codex</code></pre></div></div><div class="os" data-os="linux"><h3>Linux</h3><p>Open a terminal and run the official installer:</p><div class="code"><div class="bar"><span>Terminal</span><button type="button" class="copy">Copy</button></div><pre><code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code></pre></div><p>Or use npm:</p><div class="code"><div class="bar"><span>Terminal</span><button type="button" class="copy">Copy</button></div><pre><code>npm install -g @openai/codex</code></pre></div></div><div class="os" data-os="win"><h3>Windows</h3><p>Open PowerShell and run the official installer:</p><div class="code"><div class="bar"><span>PowerShell</span><button type="button" class="copy">Copy</button></div><pre><code>irm https://chatgpt.com/codex/install.ps1 | iex</code></pre></div><p>Or use npm:</p><div class="code"><div class="bar"><span>PowerShell</span><button type="button" class="copy">Copy</button></div><pre><code>npm install -g @openai/codex</code></pre></div></div><p>The npm option needs <a href="https://nodejs.org/en/download">Node.js</a> (current LTS). Open a new terminal, then check the installation:</p><div class="code"><div class="bar"><span>All systems</span><button type="button" class="copy">Copy</button></div><pre><code>codex --version</code></pre></div></section>
+<section id="step-2"><h2><span class="n">2</span>Get your OmniAI API key</h2><ol><li>Open the <a href="https://sub.omniai.cc/dashboard">OmniAI Dashboard</a>.</li><li>Go to <strong>API Keys</strong>.</li><li>Create a new API key.</li><li>Copy the key and keep it somewhere safe.</li><li>Note the <strong>model ID</strong> you want to use.</li></ol></section>
+<section id="step-3"><h2><span class="n">3</span>Open the Codex config file</h2><p>The file is <code>~/.codex/config.toml</code>.</p><div class="os" data-os="mac"><h3>macOS</h3><div class="code"><div class="bar"><span>Terminal</span><button type="button" class="copy">Copy</button></div><pre><code>mkdir -p ~/.codex
+nano ~/.codex/config.toml</code></pre></div><p>To save in nano, press <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Enter</kbd>, then <kbd>Ctrl</kbd>+<kbd>X</kbd>.</p></div><div class="os" data-os="linux"><h3>Linux</h3><div class="code"><div class="bar"><span>Terminal</span><button type="button" class="copy">Copy</button></div><pre><code>mkdir -p ~/.codex
+nano ~/.codex/config.toml</code></pre></div><p>To save in nano, press <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Enter</kbd>, then <kbd>Ctrl</kbd>+<kbd>X</kbd>.</p></div><div class="os" data-os="win"><h3>Windows</h3><div class="code"><div class="bar"><span>PowerShell</span><button type="button" class="copy">Copy</button></div><pre><code>New-Item -ItemType Directory -Force &quot;$HOME\.codex&quot;
+notepad &quot;$HOME\.codex\config.toml&quot;</code></pre></div><p>If Notepad asks to create the file, choose <strong>Yes</strong>.</p></div></section>
+<section id="step-4"><h2><span class="n">4</span>Add the OmniAI settings</h2><p>Paste this into <code>config.toml</code> and save:</p><div class="code"><div class="bar"><span>config.toml</span><button type="button" class="copy">Copy</button></div><pre><code>model = &quot;gpt-6-astra&quot;
+model_provider = &quot;omniai&quot;
+
+[model_providers.omniai]
+name = &quot;OmniAI&quot;
+base_url = &quot;https://sub.omniai.cc/v1&quot;
+wire_api = &quot;responses&quot;
+env_key = &quot;OPENAI_API_KEY&quot;</code></pre></div><p>Replace <code>gpt-6-astra</code> with your model ID if it is different.</p><p class="note"><strong>Already have a config file?</strong> Don't erase it. Put <code>model</code> and <code>model_provider</code> at the top, before any <code>[section]</code>, and update them if they already exist. Add the <code>[model_providers.omniai]</code> block at the end.</p><div class="tw"><table><tr><th>Setting</th><th>What it does</th></tr><tr><td><code>model</code></td><td>The model ID you want to use</td></tr><tr><td><code>model_provider</code></td><td>Selects OmniAI as the provider</td></tr><tr><td><code>name</code></td><td>Provider name shown in Codex</td></tr><tr><td><code>base_url</code></td><td>OmniAI API endpoint</td></tr><tr><td><code>wire_api</code></td><td>API format (Codex supports <code>responses</code>)</td></tr><tr><td><code>env_key</code></td><td>Environment variable that holds your API key</td></tr></table></div></section>
+<section id="step-5"><h2><span class="n">5</span>Set your API key</h2><p>Replace <code>YOUR_OMNIAI_API_KEY</code> with your real key.</p><div class="os" data-os="mac"><h3>macOS</h3><p>For the current terminal only:</p><div class="code"><div class="bar"><span>Terminal</span><button type="button" class="copy">Copy</button></div><pre><code>export OPENAI_API_KEY=&quot;YOUR_OMNIAI_API_KEY&quot;</code></pre></div><p>Or save it for future terminals (zsh):</p><div class="code"><div class="bar"><span>Terminal</span><button type="button" class="copy">Copy</button></div><pre><code>echo &#x27;export OPENAI_API_KEY=&quot;YOUR_OMNIAI_API_KEY&quot;&#x27; &gt;&gt; ~/.zshrc
+source ~/.zshrc</code></pre></div></div><div class="os" data-os="linux"><h3>Linux</h3><p>For the current terminal only:</p><div class="code"><div class="bar"><span>Terminal</span><button type="button" class="copy">Copy</button></div><pre><code>export OPENAI_API_KEY=&quot;YOUR_OMNIAI_API_KEY&quot;</code></pre></div><p>Or save it for future terminals (bash):</p><div class="code"><div class="bar"><span>Terminal</span><button type="button" class="copy">Copy</button></div><pre><code>echo &#x27;export OPENAI_API_KEY=&quot;YOUR_OMNIAI_API_KEY&quot;&#x27; &gt;&gt; ~/.bashrc
+source ~/.bashrc</code></pre></div></div><div class="os" data-os="win"><h3>Windows</h3><p>For the current terminal only:</p><div class="code"><div class="bar"><span>PowerShell</span><button type="button" class="copy">Copy</button></div><pre><code>$env:OPENAI_API_KEY = &quot;YOUR_OMNIAI_API_KEY&quot;</code></pre></div><p>Or save it permanently, then open a new PowerShell window:</p><div class="code"><div class="bar"><span>PowerShell</span><button type="button" class="copy">Copy</button></div><pre><code>[Environment]::SetEnvironmentVariable(&quot;OPENAI_API_KEY&quot;, &quot;YOUR_OMNIAI_API_KEY&quot;, &quot;User&quot;)</code></pre></div></div><p class="note">Never share your API key or commit it to a repository. Saving it permanently stores it as plain text on your computer, and other tools that read <code>OPENAI_API_KEY</code> will see it too.</p></section>
+<section id="step-6"><h2><span class="n">6</span>Run Codex</h2><p>Go to your project folder and start Codex:</p><div class="code"><div class="bar"><span>All systems</span><button type="button" class="copy">Copy</button></div><pre><code>cd path/to/your/project
+codex</code></pre></div><p>Send a short message. If you get a reply and the request appears in your OmniAI usage, Codex is connected to OmniAI.</p></section>
+<section><h2>References</h2><ul><li><a href="https://developers.openai.com/codex/cli/">Codex CLI documentation</a></li><li><a href="https://developers.openai.com/codex/config-reference/">Codex configuration reference</a></li></ul></section>
+</main>
+<script>
+const tabs=document.getElementById('tabs');tabs.hidden=false;
+function pick(os){document.querySelectorAll('.os').forEach(e=>{e.hidden=e.dataset.os!==os;e.querySelector('h3').hidden=true});tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.os===os))}
+tabs.addEventListener('click',e=>{if(e.target.dataset.os)pick(e.target.dataset.os)});
+const ua=navigator.userAgent;pick(/Windows/.test(ua)?'win':/Linux/.test(ua)&&!/Android/.test(ua)?'linux':'mac');
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const c=b.closest('.code').querySelector('code');
+const fail=()=>{const r=document.createRange();r.selectNodeContents(c);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Press Ctrl/Cmd+C'};
+try{navigator.clipboard.writeText(c.textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)},fail)}catch(e){fail()}}));
+</script>
+</body>
+</html>
